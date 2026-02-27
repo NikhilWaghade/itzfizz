@@ -1,0 +1,690 @@
+/* ============================================================
+   HERO SECTION – Premium Cinematic CSS
+   All animations driven by GSAP (transform only – no reflow).
+   ============================================================ */
+
+/* ── Google Font (Outfit) ── */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap");
+
+/* ── Reset & base ── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080810;
+    color: #f0f0f0;
+    font-family: "Outfit", sans-serif;
+    overflow-x: hidden;
+}
+
+/* ── Scroll spacer (testing section below hero) ── */
+.scroll-spacer {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, #080810, #0d0d1e);
+}
+
+.scroll-spacer-text {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: rgba(201, 168, 76, 0.4);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   HERO SECTION WRAPPER
+   ============================================================ */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+    display: grid;
+    /* Layout grid:
+     row 1 – headline (top-center)
+     row 2 – car image (center)
+     row 3 – stats + scroll indicator (bottom)
+  */
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+    align-items: center;
+    background: #080810;
+    /* GPU layer promotion for smooth GSAP transforms */
+    will-change: opacity;
+}
+
+/* ============================================================
+   BACKGROUND ORB (ambient glow)
+   ============================================================ */
+.hero-bg-orb {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 70% 50% at 50% 60%,
+            rgba(201, 168, 76, 0.12) 0%,
+            rgba(201, 168, 76, 0.04) 45%,
+            transparent 75%);
+    will-change: transform, opacity;
+}
+
+/* ============================================================
+   NOISE OVERLAY (film grain texture)
+   ============================================================ */
+.hero-noise {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+}
+
+/* ============================================================
+   HEADLINE  –  "W E L C O M E   I T Z F I Z Z"
+   ============================================================ */
+.hero-headline {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    padding-top: clamp(60px, 10vh, 100px);
+    /* Flex so words sit on one line with a gap */
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 clamp(12px, 2.5vw, 32px);
+    will-change: transform, opacity;
+}
+
+/* Each word group */
+.hero-headline .word {
+    display: inline-flex;
+    align-items: baseline;
+}
+
+/* Gap between the two words ("WELCOME" and "ITZFIZZ") */
+.hero-headline .word-gap {
+    display: inline-block;
+    width: clamp(12px, 2.5vw, 28px);
+}
+
+/* ── Individual letter ── */
+.hero-letter {
+    display: inline-block;
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(2.4rem, 6.5vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    /* Letter-spacing achieved by margin-right on each letter */
+    margin-right: clamp(2px, 0.55vw, 9px);
+    color: transparent;
+    /* Gold metallic text using background-clip */
+    background: linear-gradient(160deg,
+            #f0d080 0%,
+            #c9a84c 35%,
+            #e8c96a 55%,
+            #8a6010 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* GPU hint */
+    will-change: transform, opacity;
+    /* 3D transform origin at bottom for flip-up effect */
+    transform-origin: 50% 100%;
+    /* Block painting on its own layer */
+    backface-visibility: hidden;
+}
+
+/* Space character between letters */
+.hero-letter.space {
+    width: clamp(10px, 1.8vw, 22px);
+    background: none;
+}
+
+/* ============================================================
+   CONTENT GROUP (Tagline + CTA)
+   ============================================================ */
+.hero-content-group {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(16px, 3.5vh, 28px);
+    margin-top: clamp(10px, 2vh, 20px);
+}
+
+/* ============================================================
+   TAGLINE
+   ============================================================ */
+.hero-tagline {
+    text-align: center;
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(0.75rem, 1.5vw, 1.1rem);
+    font-weight: 300;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(240, 208, 128, 0.65);
+    margin: 0;
+    /* Reset since it's now in a flex gap container */
+    will-change: transform, opacity;
+}
+
+/* ============================================================
+   CTA BUTTON
+   ============================================================ */
+.hero-cta-wrapper {
+    position: relative;
+    display: inline-flex;
+    will-change: transform, opacity;
+}
+
+.hero-cta-glow {
+    position: absolute;
+    inset: -6px;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.4) 0%, transparent 70%);
+    border-radius: 40px;
+    opacity: 0;
+    /* Animated by GSAP on hover */
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.hero-cta-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: clamp(10px, 1.5vw, 14px) clamp(24px, 3.5vw, 36px);
+    background: rgba(12, 12, 20, 0.6);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: 30px;
+    color: #f0f0f0;
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(0.85rem, 1.1vw, 1rem);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 2;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.hero-cta-button:hover {
+    background: rgba(16, 16, 26, 0.8);
+    border-color: rgba(201, 168, 76, 0.7);
+}
+
+.cta-icon {
+    width: clamp(18px, 1.5vw, 22px);
+    height: auto;
+    color: #e8c96a;
+    transition: transform 0.3s ease;
+}
+
+.hero-cta-button:hover .cta-icon {
+    transform: translateX(4px) scale(1.1);
+}
+
+/* ============================================================
+   STATS ROW
+   Format:  90% Growth | 120K Users | 4.9 Rating
+   ============================================================ */
+.hero-stats {
+    position: absolute;
+    z-index: 5;
+    bottom: clamp(72px, 12vh, 110px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    will-change: transform, opacity;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 clamp(20px, 4vw, 52px);
+    will-change: transform, opacity;
+}
+
+.stat-value {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(1.6rem, 3.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+    color: transparent;
+    background: linear-gradient(135deg, #f0d080 0%, #c9a84c 50%, #e8c96a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    letter-spacing: 0.02em;
+}
+
+.stat-label {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(0.6rem, 1.1vw, 0.78rem);
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(201, 168, 76, 0.55);
+    margin-top: 4px;
+}
+
+/* Gold vertical divider between stats */
+.stat-divider {
+    width: 1px;
+    height: clamp(30px, 5vh, 48px);
+    background: linear-gradient(to bottom,
+            transparent,
+            rgba(201, 168, 76, 0.5),
+            transparent);
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   HERO IMAGE WRAPPER (Car SVG)
+   ============================================================ */
+.hero-image-wrapper {
+    position: absolute;
+    z-index: 4;
+    bottom: clamp(100px, 18vh, 160px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(380px, 72vw, 860px);
+    pointer-events: none;
+    will-change: transform, opacity;
+    /* Perspective for rotationY effect */
+    perspective: 1200px;
+}
+
+.hero-image-wrapper svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ============================================================
+   GOLD GROUND LINE
+   ============================================================ */
+.hero-line {
+    position: absolute;
+    z-index: 3;
+    bottom: clamp(96px, 16.5vh, 150px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(260px, 55vw, 700px);
+    height: 1px;
+    background: linear-gradient(to right,
+            transparent,
+            rgba(201, 168, 76, 0.45) 25%,
+            rgba(201, 168, 76, 0.75) 50%,
+            rgba(201, 168, 76, 0.45) 75%,
+            transparent);
+}
+
+/* ============================================================
+   SCROLL INDICATOR
+   ============================================================ */
+.scroll-indicator {
+    position: absolute;
+    z-index: 5;
+    bottom: clamp(18px, 4vh, 36px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    will-change: transform, opacity;
+}
+
+.scroll-mouse {
+    width: 22px;
+    height: 34px;
+    border: 2px solid rgba(201, 168, 76, 0.5);
+    border-radius: 12px;
+    position: relative;
+}
+
+/* Animated scroll dot inside mouse */
+.scroll-mouse::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 6px;
+    background: rgba(201, 168, 76, 0.8);
+    border-radius: 3px;
+    animation: scrollDot 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollDot {
+    0% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    60% {
+        opacity: 0.1;
+        transform: translateX(-50%) translateY(12px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.scroll-indicator span {
+    font-family: "Outfit", sans-serif;
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(201, 168, 76, 0.45);
+}
+
+/* ============================================================
+   RESPONSIVE TWEAKS
+   ============================================================ */
+@media (max-width: 640px) {
+    .hero-headline {
+        flex-direction: column;
+        gap: 4px 0;
+        padding-top: clamp(48px, 12vh, 80px);
+    }
+
+    .hero-letter {
+        margin-right: clamp(1px, 0.4vw, 4px);
+    }
+
+    .hero-image-wrapper {
+        width: 96vw;
+        bottom: clamp(90px, 17vh, 140px);
+    }
+
+    .hero-stats {
+        gap: 0;
+        bottom: clamp(60px, 11vh, 90px);
+    }
+
+    .stat-item {
+        padding: 0 clamp(10px, 3vw, 20px);
+    }
+}
+
+/* ============================================================
+   MOUSE TRAIL (Lumenis-style)
+   ============================================================ */
+.content_img-wrap {
+    width: clamp(100px, 12vw, 180px);
+    height: clamp(100px, 12vw, 180px);
+    pointer-events: none;
+    z-index: 10;
+    will-change: transform, opacity;
+}
+
+.content_img {
+    width: 100%;
+    height: 100%;
+    /* Subtle glowing gold orb */
+    background: radial-gradient(circle, rgba(232, 201, 106, 0.45) 0%, rgba(201, 168, 76, 0.15) 45%, transparent 70%);
+    border-radius: 50%;
+    transform-origin: center;
+    filter: blur(8px);
+    /* Extra cinematic inner glow */
+    box-shadow: inset 0 0 20px rgba(255, 230, 150, 0.05);
+    will-change: transform, opacity;
+}
+
+/* ============================================================
+   NEW FEATURES SECTION (Scroll Animations)
+   ============================================================ */
+.features-section {
+    position: relative;
+    width: 100%;
+    background: #050508;
+    color: #f0f0f0;
+    padding: clamp(60px, 10vh, 120px) 0;
+    display: flex;
+    flex-direction: column;
+    gap: 150px;
+}
+
+.feature-block {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.feature-heading {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, #f0d080 0%, #c9a84c 50%, #e8c96a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* 1 & 2. Expand Containers */
+.expand-container {
+    background: rgba(20, 20, 30, 0.5);
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.expand-container.vertical {
+    width: 100%;
+    max-width: 400px;
+    height: 60vh;
+    min-height: 400px;
+}
+
+.expand-container.horizontal {
+    width: 100%;
+    height: 200px;
+}
+
+.target-expand {
+    position: relative;
+    background: linear-gradient(135deg, rgba(220, 180, 90, 0.8) 0%, rgba(180, 140, 50, 0.8) 100%);
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(201, 168, 76, 0.2);
+    will-change: transform, width, height;
+    overflow: hidden;
+}
+
+.expand-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    mix-blend-mode: luminosity;
+    /* makes the image blend with the gold background nicely */
+}
+
+.target-height {
+    width: 100%;
+    height: 0;
+    /* GSAP animates to 100% */
+}
+
+.target-width {
+    height: 100%;
+    width: 50%;
+    /* GSAP animates to 100% */
+}
+
+/* 3. Grid Title Change */
+.feature-grid-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+    display: flex;
+    gap: 5%;
+    position: relative;
+}
+
+.grid-text-sticky {
+    width: 45%;
+    position: sticky;
+    top: 30vh;
+    height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.grid_text-item {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    opacity: 0.15;
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform: translateX(-20px);
+    position: absolute;
+    color: #e8c96a;
+}
+
+.grid_text-item.is--active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.grid-scroll-area {
+    width: 50%;
+    margin-left: auto;
+}
+
+/* The wrappers just act as scroll waypoints (height creates scrolling room) */
+.grid_wrapper {
+    height: 80vh;
+    width: 100%;
+    border-left: 1px dashed rgba(201, 168, 76, 0.3);
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-left: 40px;
+    /* Space for the image next to the dashed border */
+}
+
+.grid_wrapper::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba(201, 168, 76, 0.5);
+}
+
+.grid-image {
+    width: 100%;
+    height: 60vh;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    filter: grayscale(40%) contrast(1.1);
+    transition: filter 0.4s ease;
+}
+
+.grid-image:hover {
+    filter: grayscale(0%) contrast(1.1);
+}
+
+/* 4. Slide In Toggle Actions (Staggered Cards) */
+.toggle-actions-block {
+    text-align: left;
+    align-items: flex-start;
+    overflow: hidden;
+    /* Hide the h-slide origin */
+}
+
+.reveal-cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.reveal-card {
+    flex: 1;
+    min-width: 250px;
+    background: rgba(20, 20, 30, 0.4);
+    border: 1px solid rgba(201, 168, 76, 0.15);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    will-change: transform, opacity;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.reveal-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(201, 168, 76, 0.4);
+}
+
+.reveal-card h3 {
+    font-family: "Outfit", sans-serif;
+    color: #f0d080;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    margin-top: 0;
+}
+
+.reveal-card p {
+    font-size: 1.1rem;
+    color: rgba(240, 240, 240, 0.7);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.target-slide-element {
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    color: rgba(240, 240, 240, 0.8);
+    line-height: 1.6;
+    max-width: 600px;
+    border-left: 3px solid #c9a84c;
+    padding-left: 20px;
+    will-change: transform, opacity;
+}
+
+/* Make sure the scroll spacer looks decent if still there */
+.scroll-spacer {
+    display: none;
+    /* Hide default spacer since we have real content now */
+}

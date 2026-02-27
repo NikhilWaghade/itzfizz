@@ -1,0 +1,7 @@
+/* App-level layout resets.
+   All hero-specific styles are in hero.css (imported by Hero.jsx). */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
